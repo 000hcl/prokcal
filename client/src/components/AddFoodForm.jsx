@@ -1,8 +1,106 @@
 import { useState, useContext } from 'react'
 import ErrorContext from "../contexts/ErrorContext"
+import { useForm, useWatch } from "react-hook-form"
+// import { useForm } from "react-hook-form"
 
+
+// export default function App() {
+//   const {
+//     register,
+//     handleSubmit,
+//     formState: { errors },
+//   } = useForm({
+//     defaultValues: { email: "" },
+//   })
+
+
+//   const onSubmit = (data) => console.log(data)
+
+
+//   return (
+//     <form onSubmit={handleSubmit(onSubmit)}>
+//       <label htmlFor="email">Email</label>
+//       <input
+//         id="email"
+//         type="email"
+//         aria-invalid={errors.email ? "true" : "false"}
+//         {...register("email", { required: "Email is required" })}
+//       />
+//       {errors.email && <p role="alert">{errors.email.message}</p>}
+
+
+//       <button type="submit">Submit</button>
+//     </form>
+//   )
+// }
 
 const AddFoodForm = ({ handleNewFood, isPreset=false, defaultUnit, setDefaultUnit }) => {
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm({
+    mode: "all",
+    defaultValues: { unit: "g " }
+  })
+
+  const onSubmit = (data) => console.log(data)
+  const unit = useWatch({
+    control,
+    name: "unit",
+  })
+
+  return (
+    <div>
+      <h3>Add a new food</h3>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div>
+          <label>
+            name
+            <div>{errors.name?.message}</div>
+            <input
+              {...register("name", {
+                required: "Name is required",
+              })}
+            />
+          </label>
+        </div>
+        <div>
+        <label>
+          kcal per 100 {unit}
+          <div>{errors.calories?.message}</div>
+          <input
+            {...register("calories", {
+              required: "Calories is required",
+              valueAsNumber: true,
+              min: { value: 0, message: "Must be a positive number" },
+            })}
+          />
+        </label>
+        </div>
+        <div>
+          Using unit:
+        </div>
+        <div>
+          <label>
+            per 100 g
+            <input {...register("unit")} type="radio" value="g" />
+          </label>
+        </div>
+        <div>
+          <label>
+            per 100 ml
+            <input {...register("unit")} type="radio" value="ml" />
+          </label>
+        </div>
+        <button type='submit'>Submit</button>
+      </form>
+    </div>
+  )
+}
+
+const AddFoodFormOld = ({ handleNewFood, isPreset=false, defaultUnit, setDefaultUnit }) => {
   const [name, setName] = useState('')
   const [calories, setCalories] = useState('0')
   const [carbs, setCarbs] = useState('0')
