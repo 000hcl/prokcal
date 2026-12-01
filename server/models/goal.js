@@ -3,37 +3,117 @@ const mongoose = require('mongoose')
 const goalSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true
+    required: [true, 'Goal must have a name']
   },
   protein: {
-    min: Number,
-    max: Number,
-    minEnabled: Boolean,
-    maxEnabled: Boolean
+    min: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Protein minimum value cannot be negative.']
+    },
+    max: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Protein maximum value cannot be negative.']
+    },
+    minEnabled: {
+      type: Boolean,
+      required: [true, 'Minimum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    },
+    maxEnabled: {
+      type: Boolean,
+      required: [true, 'Maximum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    }
   },
   carbohydrates: {
-    min: Number,
-    max: Number,
-    minEnabled: Boolean,
-    maxEnabled: Boolean
+    min: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Carbohydrates minimum value cannot be negative.']
+    },
+    max: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Carbohydrates maximum value cannot be negative.']
+    },
+    minEnabled: {
+      type: Boolean,
+      required: [true, 'Minimum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    },
+    maxEnabled: {
+      type: Boolean,
+      required: [true, 'Maximum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    }
   },
   calories: {
-    min: Number,
-    max: Number,
-    minEnabled: Boolean,
-    maxEnabled: Boolean
+    min: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Calories minimum value cannot be negative.']
+    },
+    max: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Calories maximum value cannot be negative.']
+    },
+    minEnabled: {
+      type: Boolean,
+      required: [true, 'Minimum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    },
+    maxEnabled: {
+      type: Boolean,
+      required: [true, 'Maximum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    }
   },
   fiber: {
-    min: Number,
-    max: Number,
-    minEnabled: Boolean,
-    maxEnabled: Boolean
+    min: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Fiber minimum value cannot be negative.']
+    },
+    max: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Fiber maximum value cannot be negative.']
+    },
+    minEnabled: {
+      type: Boolean,
+      required: [true, 'Minimum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    },
+    maxEnabled: {
+      type: Boolean,
+      required: [true, 'Maximum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    }
   },
   fat: {
-    min: Number,
-    max: Number,
-    minEnabled: Boolean,
-    maxEnabled: Boolean
+    min: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Fat minimum value cannot be negative.']
+    },
+    max: {
+      type: Number,
+      cast: '{VALUE} is not a number',
+      min: [0, 'Fat maximum value cannot be negative.']
+    },
+    minEnabled: {
+      type: Boolean,
+      required: [true, 'Minimum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    },
+    maxEnabled: {
+      type: Boolean,
+      required: [true, 'Maximum must be enabled or disabled.'],
+      cast: '{VALUE} must be true or false.'
+    }
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
@@ -42,7 +122,8 @@ const goalSchema = new mongoose.Schema({
   },
   date: {
     type: Date,
-    required: true
+    required: [true, 'Goal must have a date.'],
+    cast:'{VALUE} is not a valid date.'
   }
 
 })

@@ -8,20 +8,21 @@ goalsRouter.get('/', async (request, response) => {
 })
 
 goalsRouter.post('/', middleware.userExtractor, async (request, response) => {
-  //body expected to be appropriate format
-  console.log(request.body)
-
   const user = request.user
   if (!user) {
     return response.status(401).json({ error: 'Not logged in'})
   }
+  try {
+    const goal = new Goal({
+      ...request.body, user: user._id
+    })
 
-  const goal = new Goal({
-    ...request.body, user: user._id
-  })
+    const savedGoal = await goal.save()
+    response.status(201).json(savedGoal)
+  } catch (error) {
+    response.status(400).json({'error': error})
+  }
 
-  const savedGoal = await goal.save()
-  response.status(201).json(savedGoal)
 })
 
 module.exports = goalsRouter

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import goalService from '../services/goals'
+import ErrorContext from '../contexts/ErrorContext'
 
 const today = new Date().toISOString().substring(0,10)
 
@@ -15,6 +16,7 @@ const GoalForm = () => {
   const [fat, setFat] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
   const [fiber, setFiber] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
 
+  const { notifyError } = useContext(ErrorContext)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -27,9 +29,14 @@ const GoalForm = () => {
     setProtein({min: '', max: '', minEnabled: false, maxEnabled: false})
     setFat({min: '', max: '', minEnabled: false, maxEnabled: false})
     setFiber({min: '', max: '', minEnabled: false, maxEnabled: false})
+    try {
+      const savedGoal = await goalService.create(goal)
+      console.log(savedGoal)
+    } catch (error) {
+      notifyError('Something went wrong')
+      console.log(error)
+    }
 
-    const savedGoal = await goalService.create(goal)
-    console.log(savedGoal)
   }
 
   return (
