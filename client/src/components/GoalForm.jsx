@@ -1,10 +1,54 @@
 import { useState, useContext } from 'react'
 import goalService from '../services/goals'
 import ErrorContext from '../contexts/ErrorContext'
+import { useForm, useWatch } from 'react-hook-form'
 
 const today = new Date().toISOString().substring(0,10)
 
 const GoalForm = () => {
+  const {
+    register,
+    setValue,
+    handleSubmit,
+    control,
+    clearErrors,
+    formState: { errors },
+  } = useForm({
+    //consider? shouldUnregister: false
+    mode: 'all',
+    defaultValues: {
+      calories: {
+        maxEnabled: false,
+        max: '',
+        minEnabled: false,
+        min: ''
+      },
+      carbohydrates: {
+        maxEnabled: false,
+        max: '',
+        minEnabled: false,
+        min: ''
+      },
+      protein: {
+        maxEnabled: false,
+        max: '',
+        minEnabled: false,
+        min: ''
+      },
+      fat: {
+        maxEnabled: false,
+        max: '',
+        minEnabled: false,
+        min: ''
+      },
+      fiber: {
+        maxEnabled: false,
+        max: '',
+        minEnabled: false,
+        min: ''
+      }
+    }
+  })
   const [name, setName] = useState('')
 
   const [date, setDate] = useState(today)
@@ -18,7 +62,13 @@ const GoalForm = () => {
 
   const { notifyError } = useContext(ErrorContext)
 
-  const handleSubmit = async (event) => {
+  const fiberr = useWatch({
+    control,
+    name: 'fiber'
+  })
+
+
+  const onSubmit = async (event) => {
     event.preventDefault()
     const goal = { name, protein, carbohydrates, calories, fiber, fat, date }
 
@@ -145,12 +195,22 @@ const GoalForm = () => {
           </label>
         </div>
         <div>
+          <div>{errors.fiber?.max?.message}</div>
           <label>
             Maximum
-            {fiber.maxEnabled &&
-              <input type='text' value={fiber.max} onChange={({ target }) => setFiber({...fiber, max: target.value})}/>
-            }
-            <button type='button' onClick={() => setFiber({...fiber, maxEnabled: !fiber.maxEnabled})}>{fiber.maxEnabled ? 'Do not track' : 'Track'}</button>
+            
+            {fiberr.maxEnabled &&
+            <input
+              type="number"
+              {...register('fiber.max', {
+                valueAsNumber: true,
+                min: fiberr.maxEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: fiberr.maxEnabled ? 'Maximum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('fiber.maxEnabled', !fiberr.maxEnabled); clearErrors();}}>{fiberr.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
