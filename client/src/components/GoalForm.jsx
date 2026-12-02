@@ -58,11 +58,11 @@ const GoalForm = () => {
   const [carbohydrates, setCarbohydrates] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
   const [protein, setProtein] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
   const [fat, setFat] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  const [fiber, setFiber] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
+  //const [fiber, setFiber] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
 
   const { notifyError } = useContext(ErrorContext)
 
-  const fiberr = useWatch({
+  const fiber = useWatch({
     control,
     name: 'fiber'
   })
@@ -78,7 +78,7 @@ const GoalForm = () => {
     setCarbohydrates({min: '', max: '', minEnabled: false, maxEnabled: false})
     setProtein({min: '', max: '', minEnabled: false, maxEnabled: false})
     setFat({min: '', max: '', minEnabled: false, maxEnabled: false})
-    setFiber({min: '', max: '', minEnabled: false, maxEnabled: false})
+    //setFiber({min: '', max: '', minEnabled: false, maxEnabled: false})
     try {
       const savedGoal = await goalService.create(goal)
       console.log(savedGoal)
@@ -185,12 +185,21 @@ const GoalForm = () => {
         </div>
         <b>Fiber</b>
         <div>
+          <div>{errors.fiber?.min?.message}</div>
           <label>
             Minimum
             {fiber.minEnabled &&
-              <input type='text' value={fiber.min} onChange={({ target }) => setFiber({...fiber, min: target.value})}/>
-            }
-            <button type='button' onClick={() => setFiber({...fiber, minEnabled: !fiber.minEnabled})}>{fiber.minEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('fiber.min', {
+                valueAsNumber: true,
+                min: fiber.minEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: fiber.minEnabled ? 'Minimum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('fiber.minEnabled', !fiber.minEnabled); clearErrors('fiber.min');}}>{fiber.minEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
@@ -199,18 +208,18 @@ const GoalForm = () => {
           <label>
             Maximum
             
-            {fiberr.maxEnabled &&
+            {fiber.maxEnabled &&
             <input
               type="number"
               {...register('fiber.max', {
                 valueAsNumber: true,
-                min: fiberr.maxEnabled ?
+                min: fiber.maxEnabled ?
                 { value: 0, message: 'Must be a positive number' } :
                 undefined,
-                required: fiberr.maxEnabled ? 'Maximum is required' : false,
+                required: fiber.maxEnabled ? 'Maximum is required' : false,
               })}
             /> }
-            <button type='button' onClick={() => {setValue('fiber.maxEnabled', !fiberr.maxEnabled); clearErrors();}}>{fiberr.maxEnabled ? 'Do not track' : 'Track'}</button>
+            <button type='button' onClick={() => {setValue('fiber.maxEnabled', !fiber.maxEnabled); clearErrors('fiber.max');}}>{fiber.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
