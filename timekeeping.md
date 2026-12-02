@@ -29,4 +29,5 @@
 |2.11.2026| form validation, add food form | 1.5 |
 |16.11.2026| figure out react hook forms, add food form | 2.5 |
 |1.12.2026| form validation for goal form (WIP) | 1.67 |
+|2.12.2026|  |  |
 |  total |      |       |
