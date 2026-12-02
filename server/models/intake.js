@@ -9,7 +9,8 @@ const intakeSchema = new mongoose.Schema({
       },
       amount: {
         type: Number,
-        required: true
+        required: [true, 'Amount is required'],
+        cast: '{VALUE} is not a number'
       }
     }
   ],
@@ -20,7 +21,8 @@ const intakeSchema = new mongoose.Schema({
   },
   date: {
     type: Date,
-    required: true
+    required: [true, 'Date is required'],
+    cast: '{VALUE} is an invalid date'
   },
   goal: {
     type: mongoose.Schema.Types.ObjectId,

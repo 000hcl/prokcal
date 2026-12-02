@@ -21,11 +21,16 @@ intakeRouter.post('/', middleware.userExtractor, async (request, response) => {
     console.log('No user')
     return response.status(401).json({ error: 'Not logged in'})
   }
-  const intake = new Intake({
-    ...body, user: user._id
-  })
-  const savedIntake = await intake.save()
-  response.status(201).json(savedIntake)
+  try {
+    const intake = new Intake({
+      ...body, user: user._id
+    })
+    const savedIntake = await intake.save()
+    response.status(201).json(savedIntake)
+  } catch (error) {
+    response.status(400).json({'error': error})
+  }
+
 })
 
 intakeRouter.put('/:id', middleware.userExtractor, async (request, response) => {

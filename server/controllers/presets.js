@@ -14,12 +14,17 @@ presetRouter.post('/', middleware.userExtractor, async (request, response) => {
         console.log('No user')
         return response.status(401).json({ error: 'Not logged in'})
     }
-    const preset = new Preset({
-        ...body, user: user._id
-    })
+    try {
+        const preset = new Preset({
+            ...body, user: user._id
+        })
 
-    const savedPreset = await preset.save()
-    response.status(201).json(savedPreset)
+        const savedPreset = await preset.save()
+        response.status(201).json(savedPreset)
+    } catch (error) {
+        response.status(400).json({ 'error': error })
+    }
+
 })
 
 module.exports = presetRouter

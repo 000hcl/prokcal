@@ -13,7 +13,9 @@ const presetSchema = new mongoose.Schema({
       },
       defaultAmount: {
         type: Number,
-        default: 0
+        default: 0,
+        min: [0, 'Default amount cannot be negative.'],
+        cast: '{VALUE} is not a number'
       }
     }
   ],
@@ -24,8 +26,9 @@ const presetSchema = new mongoose.Schema({
   },
   private: {
     type: Boolean,
-    required: true,
-    default: true
+    required: [true, 'Privacy setting is required'],
+    default: true,
+    cast: 'Private can only be true or false.'
   }
 
 })
