@@ -54,13 +54,33 @@ const GoalForm = () => {
   const [date, setDate] = useState(today)
 
 
-  const [calories, setCalories] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  const [carbohydrates, setCarbohydrates] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  const [protein, setProtein] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  const [fat, setFat] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
+  //const [calories, setCalories] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
+  //const [carbohydrates, setCarbohydrates] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
+  //const [protein, setProtein] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
+  //const [fat, setFat] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
   //const [fiber, setFiber] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
 
   const { notifyError } = useContext(ErrorContext)
+ 
+  const calories = useWatch({
+    control,
+    name: 'calories'
+  })
+
+  const carbohydrates = useWatch({
+    control,
+    name: 'carbohydrates'
+  })
+
+  const protein = useWatch({
+    control,
+    name: 'protein'
+  })
+
+  const fat = useWatch({
+    control,
+    name: 'fat'
+  })
 
   const fiber = useWatch({
     control,
@@ -74,10 +94,10 @@ const GoalForm = () => {
 
 
     setName('')
-    setCalories({min: '', max: '', minEnabled: false, maxEnabled: false})
-    setCarbohydrates({min: '', max: '', minEnabled: false, maxEnabled: false})
-    setProtein({min: '', max: '', minEnabled: false, maxEnabled: false})
-    setFat({min: '', max: '', minEnabled: false, maxEnabled: false})
+    //setCalories({min: '', max: '', minEnabled: false, maxEnabled: false})
+    //setCarbohydrates({min: '', max: '', minEnabled: false, maxEnabled: false})
+    //setProtein({min: '', max: '', minEnabled: false, maxEnabled: false})
+    //setFat({min: '', max: '', minEnabled: false, maxEnabled: false})
     //setFiber({min: '', max: '', minEnabled: false, maxEnabled: false})
     try {
       const savedGoal = await goalService.create(goal)
@@ -101,85 +121,157 @@ const GoalForm = () => {
         </div>
         <b>Calories</b>
         <div>
+          <div>{errors.calories?.min?.message}</div>
           <label>
             Minimum
             {calories.minEnabled &&
-              <input type='text' value={calories.min} onChange={({ target }) => setCalories({...calories, min: target.value})}/>
-            }
-            <button type='button' onClick={() => setCalories({...calories, minEnabled: !calories.minEnabled})}>{calories.minEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('calories.min', {
+                valueAsNumber: true,
+                min: calories.minEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: calories.minEnabled ? 'Minimum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('calories.minEnabled', !calories.minEnabled); clearErrors('calories.min');}}>{calories.minEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <div>
+          <div>{errors.calories?.max?.message}</div>
           <label>
             Maximum
             {calories.maxEnabled &&
-              <input type='text' value={calories.max} onChange={({ target }) => setCalories({...calories, max: target.value})}/>
-            }
-            <button type='button' onClick={() => setCalories({...calories, maxEnabled: !calories.maxEnabled})}>{calories.maxEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('calories.max', {
+                valueAsNumber: true,
+                min: calories.maxEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: calories.maxEnabled ? 'Maximum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('calories.maxEnabled', !calories.maxEnabled); clearErrors('calories.max');}}>{calories.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <b>Carbohydrates</b>
         <div>
+          <div>{errors.carbohydrates?.min?.message}</div>
           <label>
             Minimum
             {carbohydrates.minEnabled &&
-              <input type='text' value={carbohydrates.min} onChange={({ target }) => setCarbohydrates({...carbohydrates, min: target.value})}/>
-            }
-            <button type='button' onClick={() => setCarbohydrates({...carbohydrates, minEnabled: !carbohydrates.minEnabled})}>{carbohydrates.minEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('carbohydrates.min', {
+                valueAsNumber: true,
+                min: carbohydrates.minEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: carbohydrates.minEnabled ? 'Minimum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('carbohydrates.minEnabled', !carbohydrates.minEnabled); clearErrors('carbohydrates.min');}}>{carbohydrates.minEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <div>
+          <div>{errors.carbohydrates?.max?.message}</div>
           <label>
             Maximum
             {carbohydrates.maxEnabled &&
-              <input type='text' value={carbohydrates.max} onChange={({ target }) => setCarbohydrates({...carbohydrates, max: target.value})}/>
-            }
-            <button type='button' onClick={() => setCarbohydrates({...carbohydrates, maxEnabled: !carbohydrates.maxEnabled})}>{carbohydrates.maxEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('carbohydrates.max', {
+                valueAsNumber: true,
+                min: carbohydrates.maxEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: carbohydrates.maxEnabled ? 'Maximum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('carbohydrates.maxEnabled', !carbohydrates.maxEnabled); clearErrors('carbohydrates.max');}}>{carbohydrates.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <b>Protein</b>
         <div>
+          <div>{errors.protein?.min?.message}</div>
           <label>
             Minimum
             {protein.minEnabled &&
-              <input type='text' value={protein.min} onChange={({ target }) => setProtein({...protein, min: target.value})}/>
-            }
-            <button type='button' onClick={() => setProtein({...protein, minEnabled: !protein.minEnabled})}>{protein.minEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('protein.min', {
+                valueAsNumber: true,
+                min: protein.minEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: protein.minEnabled ? 'Minimum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('protein.minEnabled', !protein.minEnabled); clearErrors('protein.min');}}>{protein.minEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <div>
+          <div>{errors.protein?.max?.message}</div>
           <label>
             Maximum
             {protein.maxEnabled &&
-              <input type='text' value={protein.max} onChange={({ target }) => setProtein({...protein, max: target.value})}/>
-            }
-            <button type='button' onClick={() => setProtein({...protein, maxEnabled: !protein.maxEnabled})}>{protein.maxEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('protein.max', {
+                valueAsNumber: true,
+                min: protein.maxEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: protein.maxEnabled ? 'Maximum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('protein.maxEnabled', !protein.maxEnabled); clearErrors('protein.max');}}>{protein.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <b>Fat</b>
         <div>
+          <div>{errors.fat?.min?.message}</div>
           <label>
             Minimum
             {fat.minEnabled &&
-              <input type='text' value={fat.min} onChange={({ target }) => setFat({...fat, min: target.value})}/>
-            }
-            <button type='button' onClick={() => setFat({...fat, minEnabled: !fat.minEnabled})}>{fat.minEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('fat.min', {
+                valueAsNumber: true,
+                min: fat.minEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: fat.minEnabled ? 'Minimum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('fat.minEnabled', !fat.minEnabled); clearErrors('fat.min');}}>{fat.minEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
         <div>
+          <div>{errors.fat?.max?.message}</div>
           <label>
             Maximum
             {fat.maxEnabled &&
-              <input type='text' value={fat.max} onChange={({ target }) => setFat({...fat, max: target.value})}/>
-            }
-            <button type='button' onClick={() => setFat({...fat, maxEnabled: !fat.maxEnabled})}>{fat.maxEnabled ? 'Do not track' : 'Track'}</button>
+            <input
+              type="number"
+              {...register('fat.max', {
+                valueAsNumber: true,
+                min: fat.maxEnabled ?
+                { value: 0, message: 'Must be a positive number' } :
+                undefined,
+                required: fat.maxEnabled ? 'Maximum is required' : false,
+              })}
+            /> }
+            <button type='button' onClick={() => {setValue('fat.maxEnabled', !fat.maxEnabled); clearErrors('fat.max');}}>{fat.maxEnabled ? 'Do not track' : 'Track'}</button>
 
           </label>
         </div>
