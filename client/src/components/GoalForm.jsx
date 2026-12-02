@@ -1,4 +1,4 @@
-import { useState, useContext } from 'react'
+import { useContext } from 'react'
 import goalService from '../services/goals'
 import ErrorContext from '../contexts/ErrorContext'
 import { useForm, useWatch } from 'react-hook-form'
@@ -6,11 +6,13 @@ import { useForm, useWatch } from 'react-hook-form'
 const today = new Date().toISOString().substring(0,10)
 
 const GoalForm = () => {
+  //TODO: refactor
   const {
     register,
     setValue,
     handleSubmit,
     control,
+    reset,
     clearErrors,
     formState: { errors },
   } = useForm({
@@ -46,19 +48,10 @@ const GoalForm = () => {
         max: '',
         minEnabled: false,
         min: ''
-      }
+      },
+      date: today
     }
   })
-  const [name, setName] = useState('')
-
-  const [date, setDate] = useState(today)
-
-
-  //const [calories, setCalories] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  //const [carbohydrates, setCarbohydrates] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  //const [protein, setProtein] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  //const [fat, setFat] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
-  //const [fiber, setFiber] = useState({min: '', max: '', minEnabled: false, maxEnabled: false})
 
   const { notifyError } = useContext(ErrorContext)
  
@@ -88,20 +81,21 @@ const GoalForm = () => {
   })
 
 
-  const onSubmit = async (event) => {
-    event.preventDefault()
-    const goal = { name, protein, carbohydrates, calories, fiber, fat, date }
+  const onSubmit = async (data) => {
+    const goal = { 
+      name: data.name,
+      protein: data.protein,
+      carbohydrates: data.carbohydrates, 
+      calories: data.calories, 
+      fiber: data.fiber, 
+      fat: data.fat, 
+      date: data.date 
+    }
 
-
-    setName('')
-    //setCalories({min: '', max: '', minEnabled: false, maxEnabled: false})
-    //setCarbohydrates({min: '', max: '', minEnabled: false, maxEnabled: false})
-    //setProtein({min: '', max: '', minEnabled: false, maxEnabled: false})
-    //setFat({min: '', max: '', minEnabled: false, maxEnabled: false})
-    //setFiber({min: '', max: '', minEnabled: false, maxEnabled: false})
     try {
       const savedGoal = await goalService.create(goal)
       console.log(savedGoal)
+      reset()
     } catch (error) {
       notifyError('Something went wrong')
       console.log(error)
@@ -112,11 +106,16 @@ const GoalForm = () => {
   return (
     <div>
       <h3>Create a new goal</h3>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div>
+          <div>{errors.name?.message}</div>
           <label>
             name
-            <input type='text' value={name} onChange={({ target }) => setName(target.value)}/>
+            <input
+              {...register('name', {
+                required: 'Name is required',
+              })}
+            />
           </label>
         </div>
         <b>Calories</b>
@@ -318,7 +317,12 @@ const GoalForm = () => {
         <div>
           <label>
             Start date:
-            <input type='date' value={date} onChange={({ target }) => setDate(target.value)}/>
+            <input
+              type='date'
+              {...register('date', {
+                required: 'Start date is required'
+              })}
+            />
           </label>
         </div>
         <button type='submit'>Create Goal</button>
